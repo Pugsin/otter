@@ -23,7 +23,7 @@ export interface MessageVersions<T extends VersionedMessage> {
 /** Description for the base message consumer */
 export interface BasicMessageConsumer<T extends VersionedMessage = VersionedMessage> {
   /** Contains the message type */
-  type: T['type'];
+  type: T['type'] | Readonly<T['type']>;
   /** A map of messages versions and their callbacks */
   supportedVersions: Record<string, MessageCallback<any>>;
 }
@@ -31,8 +31,6 @@ export interface BasicMessageConsumer<T extends VersionedMessage = VersionedMess
 /** The consumer of a given message type */
 export interface MessageConsumer<T extends VersionedMessage = VersionedMessage> extends BasicMessageConsumer {
 
-  /** The message type which will be handled */
-  type: T['type'];
   /** The map of functions which will be executed for each supported version */
   supportedVersions: {
     /**
@@ -52,7 +50,7 @@ export interface MessageConsumer<T extends VersionedMessage = VersionedMessage> 
  */
 export interface MessageProducer<T extends VersionedMessage = VersionedMessage> {
   /** The types of the produced message */
-  types: T['type'] | T['type'][];
+  types: T['type'] | T['type'][] | Readonly<T['type']> | readonly T['type'][];
 
   /**
    * The producer should handle an error in case that it has produced a message which cannot be consumed by other peers
